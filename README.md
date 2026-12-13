@@ -36,3 +36,158 @@ package.json   --- 信息描述文件
 README.md    --- 注释文件
 vite.config.js  --- Vue配置文件 
 ```
+## 三、模板语法
+
+Vue 使用一种基于 HTML 的模板语法，使我们能够声明式地将其组件实例的数据绑定到呈现的 DOM 上。所有的 Vue 模板都是语法层面合法的 HTML，可以被符合规范的浏览器和 HTML 解析器解析。
+
+### 文本插值
+
+最基本的数据绑定形式是文本插值，它使用的是“Mustache”语法 (即双大括号)：
+
+```template
+<template>
+  <p>{{ msg }}</p>
+</template>
+
+
+<script>
+export default {
+  data(){
+    return{
+      msg:"你好"
+     }
+   }
+}
+</script>
+```
+
+双大括号标签会被替换为[相应组件实例中](https://cn.vuejs.org/guide/essentials/reactivity-fundamentals.html#declaring-reactive-state) `msg` 属性的值。同时每次 `msg` 属性更改时它也会同步更新。
+
+### 原始 HTML
+
+双大括号会将数据解释为纯文本，而不是 HTML。若想插入 HTML，你需要使用 [`v-html` 指令](https://cn.vuejs.org/api/built-in-directives.html#v-html)：
+
+```template
+<template>
+  <p>纯文本: {{ rawHtml }}</p>
+  <p>html: <span v-html="rawHtml"></span></p>
+</template>
+<script>
+export default {
+  data(){
+    return{
+      rawHtml:"<a href='https://www.baidu.com'>百度</a>"
+     }
+   }
+}
+</script>
+```
+
+### 使用 JavaScript 表达式
+
+每个绑定仅支持**单一表达式**，也就是一段能够被求值的 JavaScript 代码。一个简单的判断方法是是否可以合法地写在 `return` 后面
+
+```template
+<template>
+  <p>{{ number + 1 }}</p>
+  <p>{{ ok ? 'YES' : 'NO' }}</p>
+  <p>{{ message.split('').reverse().join('') }}</p>
+</template>
+
+
+<script>
+export default {
+  data(){
+    return{
+      number:10,
+      ok:true,
+      message:"大家好"
+     }
+   }
+}
+</script>
+```
+
+<!-- 这是一个语句，而非表达式 -->
+{{ var a = 1 }}
+
+<!-- 条件控制也不支持，请使用三元表达式 -->
+{{ if (ok) { return message } }}
+
+## 四、属性绑定
+
+双大括号不能在 HTML attributes 中使用。想要响应式地绑定一个 attribute，应该使用 `v-bind` 指令
+
+```template
+<template>
+  <div v-bind:id="dynamicId" v-bind:class="dynamicClass">AppID</div>
+</template>
+<script>
+export default {
+  data(){
+    return{
+      dynamicId:"appid",
+      dynamicClass:"appclass"
+     }
+   }
+}
+</script>
+<style>
+.appclass{
+  color: red;
+  font-size: 20px;
+}
+</style>
+```
+
+`v-bind` 指令指示 Vue 将元素的 `id` attribute 与组件的 `dynamicId` 属性保持一致。如果绑定的值是 `null` 或者 `undefined`，那么该 attribute 将会从渲染的元素上移除
+
+### 简写
+
+因为 `v-bind` 非常常用，我们提供了特定的简写语法
+
+```template
+<div :id="dynamicId" :class="dynamicClass"></div>
+```
+
+### 布尔型 Attribute
+
+布尔型 attribute 依据 true / false 值来决定 attribute 是否应该存在于该元素上,`disabled`就是最常见的例子之一
+
+```template
+<template>
+  <button :disabled="isButtonDisabled">Button</button>
+</template>
+<script>
+export default {
+  data(){
+    return{
+      isButtonDisabled:true
+     }
+   }
+}
+</script>
+```
+
+### 动态绑定多个值
+
+如果你有像这样的一个包含多个 attribute 的 JavaScript 对象
+
+```template
+<template>
+  <div v-bind="objectOfAttrs">动态绑定多个值</div>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      objectOfAttrs: {
+        id: 'container',
+        class: 'wrapper'
+       }
+     }
+   }
+}
+</script>
+```
+
