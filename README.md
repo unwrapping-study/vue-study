@@ -191,3 +191,77 @@ export default {
 </script>
 ```
 
+## 五、条件渲染
+
+`v-if` 指令用于条件性地渲染一块内容。这块内容只会在指令的表达式返回真值时才被渲染
+
+`v-else`
+
+`v-else-if`
+
+```template
+<template>
+    <div>
+        <h3>v-if演示</h3>
+        <p v-if="isShow">显示</p>
+        <p v-else>隐藏</p>
+        <button @click="isShow = !isShow">切换</button>
+        <h3>v-else-if演示</h3>
+        <p v-if="num > 10">大于10</p>
+        <p v-else-if="num === 10">等于10</p>
+        <p v-else>小于10</p>
+    </div>
+</template>
+
+<script>
+
+export default {
+    data() {
+        return {
+            isShow: true,
+            num: 10
+        }
+    },
+}
+</script>
+```
+
+`v-show` 另一个可以用来按条件显示一个元素的指令。其用法基本一样：
+
+```template
+<template>
+    <div>
+        <h3>v-show演示</h3>
+        <p v-show="isShow">显示</p>
+    </div>
+</template>
+
+<script>
+
+export default {
+    data() {
+        return {
+            isShow: false
+        }
+    },
+}
+</script>
+```
+
+不同之处在于 `v-show` 会在 DOM 渲染中保留该元素；`v-show` 仅切换了该元素上名为 `display` 的 CSS 属性。
+
+`v-show` 不支持在 `<template>` 元素上使用，也不能和 `v-else` 搭配使用。
+
+
+
+`v-if` vs. `v-show`
+
+`v-if` 是“真实的”按条件渲染，因为它确保了在切换时，条件区块内的事件监听器和子组件都会被销毁与重建。
+
+`v-if` 也是**惰性**的：如果在初次渲染时条件值为 false，则不会做任何事。条件区块只有当条件首次变为 true 时才被渲染。
+
+相比之下，`v-show` 简单许多，元素无论初始条件如何，始终会被渲染，只有 CSS `display` 属性会被切换。
+
+总的来说，`v-if` 有更高的切换开销，而 `v-show` 有更高的初始渲染开销。因此，如果需要频繁切换，则使用 `v-show` 较好；如果在运行时绑定条件很少改变，则 `v-if` 会更合适。
+
+## 六、列表渲染
