@@ -193,11 +193,13 @@ export default {
 
 ## 五、条件渲染
 
-`v-if` 指令用于条件性地渲染一块内容。这块内容只会在指令的表达式返回真值时才被渲染
+`v-if`  
 
 `v-else`
 
-`v-else-if`
+ `v-else-if`  
+
+用于条件性地渲染一块内容。这块内容只会在指令的表达式返回真值时才被渲染
 
 ```template
 <template>
@@ -265,3 +267,63 @@ export default {
 总的来说，`v-if` 有更高的切换开销，而 `v-show` 有更高的初始渲染开销。因此，如果需要频繁切换，则使用 `v-show` 较好；如果在运行时绑定条件很少改变，则 `v-if` 会更合适。
 
 ## 六、列表渲染
+
+ `v-for` 
+
+我们可以使用 `v-for` 指令基于一个数组来渲染一个列表。`v-for` 指令的值需要使用 `item in items` 形式的特殊语法，其中 `items` 是源数据的数组，而 `item` 是迭代项的**别名**，支持使用可选的第二个参数表示当前项的位置索引
+
+```template
+<template>
+    <div>
+        <h3>v-for演示</h3>
+        <ul>
+            <li v-for="(item, index) in list" :key="index">{{ item }}</li>
+        </ul>
+    </div>
+</template>
+
+<script>
+
+export default {
+    data() {
+        return {
+            list: ['Item 1', 'Item 2', 'Item 3']
+        }
+    },
+}
+</script>
+```
+
+ `v-for`  与对象
+
+你也可以使用 `v-for` 来遍历一个对象的所有属性。遍历的顺序会基于对该对象调用 `Object.values()` 的返回值来决定。
+
+```template
+<template>
+  <div>
+    <h3>v-for演示</h3>
+    <ul>
+      <li v-for="(value, key) in person" :key="key">{{ key }}: {{ value }}</li>
+    </ul>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      list: ["Item 1", "Item 2", "Item 3"],
+      person: {
+        name: "John Doe",
+        age: 30
+      }
+    };
+  },
+  
+};
+</script>
+
+```
+
+
+
