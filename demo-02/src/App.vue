@@ -4,14 +4,16 @@ import AttrbuiteBinding from './components/AttrbuiteBinding.vue'
 import Vif from './components/Vif.vue'
 import Vshow from './components/Vshow.vue'
 import VList from './components/VList.vue'
+import EventHandler from './components/EventHandler.vue'
 </script>
 
 <template>
   <main>
-    <TextInterpolation />
+    <!-- <TextInterpolation />
     <AttrbuiteBinding />
     <Vif />
     <Vshow />
-    <VList />
+    <VList /> -->
+    <EventHandler />
   </main>
 </template>
